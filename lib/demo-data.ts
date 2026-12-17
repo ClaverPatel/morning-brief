@@ -3,7 +3,7 @@ import type { RawObservation } from "./usage";
 // An original deterministic fixture. These labels and values are illustrative only.
 export function createDemoData(): RawObservation[] {
   const services = ["atlas", "beacon", "cobalt", "delta", "ember", "flora", "grove", "harbor"];
-  const rows = Array.from({ length: 30 }, (_, day) =>
+  const rows: RawObservation[] = Array.from({ length: 30 }, (_, day) =>
     services.map((service, index) => {
       const requests = 10000 + index * 2300 + ((day * 173 + index * 91) % 900);
       return {
