@@ -1,0 +1,8 @@
+node_modules
+.next
+coverage
+*.tsbuildinfo
+/data/service-usage.json
+/private-tests/
+.env*
+.netlify
