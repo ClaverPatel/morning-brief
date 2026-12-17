@@ -3,7 +3,7 @@ import type { RawObservation } from "./usage";
 // An original deterministic fixture. These labels and values are illustrative only.
 export function createDemoData(): RawObservation[] {
   const services = ["atlas", "beacon", "cobalt", "delta", "ember", "flora", "grove", "harbor"];
-  return Array.from({ length: 30 }, (_, day) =>
+  const rows = Array.from({ length: 30 }, (_, day) =>
     services.map((service, index) => {
       const requests = 10000 + index * 2300 + ((day * 173 + index * 91) % 900);
       return {
@@ -17,4 +17,11 @@ export function createDemoData(): RawObservation[] {
       };
     }),
   ).flat();
+
+  // One exact repeat and one unreported latency, so the demo quality summary is not all zeros.
+  const latencyGap = rows.find((row) => row.date === "2025-01-28" && row.service === "atlas");
+  const repeated = rows.find((row) => row.date === "2025-01-12" && row.service === "beacon");
+  if (latencyGap) latencyGap.p95_ms = null;
+  if (repeated) rows.push({ ...repeated });
+  return rows;
 }

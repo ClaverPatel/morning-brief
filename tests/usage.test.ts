@@ -27,6 +27,11 @@ test("demo summary compares complete periods using request-weighted error rates"
   assert.ok(Math.abs(payload.metrics.errorRate.previousValue! - sumRate(payload.comparisonRange.start, payload.comparisonRange.end)) < 1e-12);
   assert.equal(payload.metrics.errorRate.comparisonSafe, true);
   assert.equal(payload.worthALook?.service, "atlas");
+  assert.equal(payload.quality.exactDuplicatesRemoved, 1);
+  assert.equal(payload.quality.nullLatencyValues.length, 1);
+  assert.equal(payload.quality.nullLatencyValues[0].date, "2025-01-28");
+  assert.equal(payload.quality.nullLatencyValues[0].service, "atlas");
+  assert.equal(payload.details?.find((row) => row.date === "2025-01-28")?.p95Ms, null);
 });
 
 test("date filters change the full summary and refuse incomplete comparisons", () => {
